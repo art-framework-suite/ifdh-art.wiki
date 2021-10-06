@@ -44,7 +44,7 @@ S12-11-16, 4) has 6 nodes running to analyse the files in the 5)
 the art 7) `nova` executable with a 8) specified fcl file and asks 9)
 that the output file be renamed to be unique, and 10) copied back to the
 users nova data area. You can see [How it should look](How_it_should_look.md), but if your
-DAG fizzles, see [Debugging SAM job sumbissions](Debugging_SAM_job_submissions.md).
+DAG fizzles, see [Debugging SAM job submissions](Debugging_SAM_job_submissions.md).
 
 If instead you wanted to run something like a reconstruction set, where
 you want exactly one output file per input file, at the moment you need
@@ -74,7 +74,7 @@ This assumes that the "my\_dataset\_name" has 100 files in it -- you can
 look this up in the web dataset editor.
 
 You can see [How it should look](How_it_should_look.md); if your DAG
-fizzles, see [Debugging SAM job sumbissions](Debugging_SAM_job_submissions.md).
+fizzles, see [Debugging SAM job submissions](Debugging_SAM_job_submissions.md).
 
 fhcl files[¶](#fhcl-files)
 --------------------------

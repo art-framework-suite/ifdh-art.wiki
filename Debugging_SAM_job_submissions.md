@@ -1,5 +1,5 @@
 
-Debugging SAM job sumbissions[¶](#Debugging-SAM-job-sumbissions)
+Debugging SAM job submissions[¶](#Debugging-SAM-job-submissions)
 ================================================================
 
 So here we're going through the submission process when something is
