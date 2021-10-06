@@ -13,13 +13,11 @@ Wiki[¶](#Wiki)
         IFFileTransfer](#IFCatalogInterface-and-IFFileTransfer)
 
 The ifdh\_art package provides ART service access to the libraries from
-the [ifdhc](/redmine/projects/ifdhc) package.
+the [ifdhc](https://cdcvs.fnal.gov/redmine/projects/ifdhc) package.
 
 The usage of the packages is largely the same, except that you use ART
 service handles to access the \
 various types.
-
-[Edit this section](/redmine/projects/ifdh-art/wiki/Wiki/edit?section=2)
 
 Easy Usage[¶](#Easy-Usage)
 --------------------------
@@ -45,10 +43,8 @@ S12-11-16, 4) has 6 nodes running to analyse the files in the 5)
 `my_dataset_name` dataset using 6) the `art_sam_wrap.sh` wrapper to run
 the art 7) `nova` executable with a 8) specified fcl file and asks 9)
 that the output file be renamed to be unique, and 10) copied back to the
-users nova data area. You can see [How it should
-look](/redmine/projects/ifdh-art/wiki/How_it_should_look), but if your
-DAG fizzles, see [Debugging SAM job
-sumbissions](/redmine/projects/ifdh-art/wiki/Debugging_SAM_job_sumbissions).
+users nova data area. You can see [How it should look](How_it_should_look.md), but if your
+DAG fizzles, see [Debugging SAM job sumbissions](Debugging_SAM_job_sumbissions.md).
 
 If instead you wanted to run something like a reconstruction set, where
 you want exactly one output file per input file, at the moment you need
@@ -77,12 +73,8 @@ area, and 11) only deliver 1 file per job.
 This assumes that the "my\_dataset\_name" has 100 files in it -- you can
 look this up in the web dataset editor.
 
-You can see [How it should
-look](/redmine/projects/ifdh-art/wiki/How_it_should_look); if your DAG
-fizzles, see [Debugging SAM job
-sumbissions](/redmine/projects/ifdh-art/wiki/Debugging_SAM_job_sumbissions).
-
-[Edit this section](/redmine/projects/ifdh-art/wiki/Wiki/edit?section=3)
+You can see [How it should look](How_it_should_look.md); if your DAG
+fizzles, see [Debugging SAM job sumbissions](Debugging_SAM_job_sumbissions.md).
 
 fhcl files[¶](#fhcl-files)
 --------------------------
@@ -149,8 +141,6 @@ service as well, so you must include IFDH if you use the others.
 You can omit the `IFDH_BASE_URI: "http:..."` part if IFDH\_BASE\_URI is
 set in the environment.
 
-[Edit this section](/redmine/projects/ifdh-art/wiki/Wiki/edit?section=4)
-
 Using IFDH service directly[¶](#Using-IFDH-service-directly)
 ------------------------------------------------------------
 
@@ -181,8 +171,6 @@ transfers going simultaneously, etc. you would use this service
 directly. You might also use this service to transfer ancillary files
 that are not exactly usual input or output files.
 
-[Edit this section](/redmine/projects/ifdh-art/wiki/Wiki/edit?section=5)
-
 IFBeam service[¶](#IFBeam-service)
 ----------------------------------
 
@@ -201,8 +189,6 @@ instead of
 but otherwise you use the the ifbeams layer as documented in it's
 [wiki](https://cdcvs.fnal.gov/redmine/projects/ifdhc/wiki/BeamFolders)
 
-[Edit this section](/redmine/projects/ifdh-art/wiki/Wiki/edit?section=6)
-
 NuConDB service[¶](#NuConDB-service)
 ------------------------------------
 
@@ -220,8 +206,6 @@ instead of
 
 but otherwise you use the the nucondb layer as documented in it's
 [wiki](https://cdcvs.fnal.gov/redmine/projects/ifdhc/wiki/NucondbFolders)
-
-[Edit this section](/redmine/projects/ifdh-art/wiki/Wiki/edit?section=7)
 
 IFCatalogInterface and IFFileTransfer[¶](#IFCatalogInterface-and-IFFileTransfer)
 --------------------------------------------------------------------------------

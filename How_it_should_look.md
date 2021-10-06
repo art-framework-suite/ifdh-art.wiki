@@ -110,8 +110,6 @@ monitor](http://samweb.fnal.gov:8480/station_monitor/)\
 and pick your experiment, then pick your station, then pick your
 project; you should see a display like:
 
-[Edit this
-section](/redmine/projects/ifdh-art/wiki/How_it_should_look/edit?section=2)
 
 ### Project mengel-art\_sam\_wrap.sh\_20130117\_114322\_16328[¶](#Project-mengel-art_sam_wrapsh_20130117_114322_16328)
 
@@ -135,16 +133,13 @@ Generated at 2013-01-17 13:05:43
   Last activity               process ended at 2013-01-17 11:48:02
   --------------------------- --------------------------------------
 
-![](/redmine/attachments/download/8599/waittimes.png)
+![](assets/img/waittimes.png)
 
-![](/redmine/attachments/download/8600/busytimes.png)
+![](assets/img/busytimes.png)
 
-![](/redmine/attachments/download/8601/deliveries.png)
+![](assets/img/deliveries.png)
 
-![](/redmine/attachments/download/8602/processes.png)
-
-[Edit this
-section](/redmine/projects/ifdh-art/wiki/How_it_should_look/edit?section=3)
+![](assets/img/processes.png)
 
 ### Processes[¶](#Processes)
 
