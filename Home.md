@@ -6,6 +6,6 @@ The usage of the packages is largely the same, except that you use ART service h
 various types.
 
 * [IFDH Art interface](IFDH_Art_interface.md)
-* [Debugging SAM job sumbissions](Debugging_SAM_job_sumbissions.md)
-* [How it should look](How_it_should_look.md)
+  * [Debugging SAM job sumbissions](Debugging_SAM_job_sumbissions.md)
+  * [How it should look](How_it_should_look.md)
 * Original [redmine wiki](https://cdcvs.fnal.gov/redmine/projects/ifdh-art/wiki)
