@@ -1,9 +1,9 @@
 
-Wiki[¶](#Wiki)
+IFDH Art interface[¶](#Wiki)
 ==============
 
 -   **Table of contents**
--   [Wiki](#Wiki)
+-   [IFDH Art interface](#Wiki)
     -   [Easy Usage](#Easy-Usage)
     -   [fhcl files](#fhcl-files)
     -   [Using IFDH service directly](#Using-IFDH-service-directly)
