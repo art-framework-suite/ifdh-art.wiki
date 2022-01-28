@@ -11,7 +11,7 @@ various types.
 
 If you are running Art framework jobs at Fermilab with Jobsub, and you have suitable sam metadata configuration in your .fcl files (see the next section for details), you can just submit jobs with jobsub, with an invocation like:
 
-    <code class="sh">
+    ```sh
     jobsub \
        -g  \
       -r S12-11-16 \
@@ -22,13 +22,13 @@ If you are running Art framework jobs at Fermilab with Jobsub, and you have suit
           -c /path/to/my/config.fcl \
           --rename uniq \
           --dest /grid/data/$USER 
-    </code>
+    ```
 
 This 1) submits a DAG of jobs which 2) are grid jobs, and 3) use release S12-11-16, 4) has 6 nodes running to analyse the files in the 5) `my_dataset_name` dataset using 6) the `art_sam_wrap.sh` wrapper to run the art 7) `nova` executable with a 8) specified fcl file and asks 9) that the output file be renamed to be unique, and 10) copied back to the users nova data area. You can see [How it should look](How_it_should_look), but if your DAG fizzles, see \[\[Debugging SAM job sumbissions\]\].
 
 If instead you wanted to run something like a reconstruction set, where you want exactly one output file per input file, at the moment you need to launch one job per file, and that looks like this:
 
-    <code class="sh">
+    ```sh
     jobsub \
       -g  \
       -r S12-11-16 \
@@ -40,7 +40,7 @@ If instead you wanted to run something like a reconstruction set, where you want
           --rename s/raw/reco/ \
           --dest /grid/data/$USER \
           --limit 1 \
-    </code>
+    ```
 
 This 1) submits a DAG of jobs which 2) are grid jobs, and 3) use release S12-11-16, 4) has 100 jobs running to analyse the files in the 5) `my_dataset_name` dataset using 6) the `art_sam_wrap.sh` wrapper to run the art 7) `nova` executable with a 8) specified fcl file and asks 9) that the output file be renamed to be the same as the input file with “raw” replaced by “reco”, and 10) copied back to the users nova data area, and 11) only deliver 1 file per job.
 
@@ -86,7 +86,7 @@ An example with configuration for all of the services is:
       }
 
     }
-    </code>
+    ```
 
 or as one-liners:
 
@@ -105,7 +105,7 @@ or as one-liners:
     # entry below.
     user.services.IFBeam: {}
     user.services.nucondb: {}
-    </code>
+    ```
 
 Note that the IFCatalogInterface and the IFFileTransfer requirethe IFDH service as well, so you must include IFDH if you use the others.
 
@@ -118,14 +118,14 @@ If you need to access multiple datasets, or look up file locations, or other thi
     <code class="CPP">
     #include "IFDH_service.h"
     art::ServiceHandle<IFDH> ifdhp;
-    </code>
+    ```
 
 instead of
 
     <code class="CPP">
     #include "ifdh"
     std::unique_ptr<ifdh> ifdhp( new ifdh());
-    </code>
+    ```
 
 but otherwise you use the the ifdh layer as documented in it's [wiki](https://cdcvs.fnal.gov/redmine/projects/ifdhc/wiki/C++_Usage)
 
@@ -141,14 +141,14 @@ The IFBeam service is the Art service for the `ifbeam.h` beams database access c
     #include "IFBeam_service.h" 
     art::ServiceHandle<IFBeam> ifbeam_handle; 
     std::unique_ptr<BeamFolder> bfp( ifbeam_handle->getBeamFolder(bundle, url, width));
-    </code>
+    ```
 
 instead of
 
     <code class="CPP">
     #include <ifbeam.h>
     unique_ptr<BeamFolder> bfp( new BeamFolder(bundle, url, width));
-    </code>
+    ```
 
 but otherwise you use the the ifbeams layer as documented in it's [wiki](https://cdcvs.fnal.gov/redmine/projects/ifdhc/wiki/BeamFolders)
 
@@ -160,14 +160,14 @@ The NuConDB service is the Art service for the `nucondb.h` conditions database c
     #include "nucondb_service.h" 
     art::ServiceHandle<nucondbService> nucondb_handle; 
     std::unique_ptr<Folder> pf( nucondb_handle->getFolder(name, url, tag));
-    </code>
+    ```
 
 instead of
 
     <code class="CPP">
     #include "nucondb.h"
     std::unique_ptr<Folder> pf(new Folder("minerva_atten_id", "http://dbweb0.fnal.gov:8088/mnvcon_int/app","old"));
-    </code>
+    ```
 
 but otherwise you use the the nucondb layer as documented in it's [wiki](https://cdcvs.fnal.gov/redmine/projects/ifdhc/wiki/NucondbFolders)
 
