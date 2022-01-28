@@ -1,5 +1,5 @@
 
-IFDH Art interface[¶](#Wiki)
+IFDH Art interface[](#Wiki)
 ==============
 
 -   **Table of contents**
@@ -19,7 +19,7 @@ The usage of the packages is largely the same, except that you use ART
 service handles to access the \
 various types.
 
-Easy Usage[¶](#Easy-Usage)
+Easy Usage[](#Easy-Usage)
 --------------------------
 
 If you are running Art framework jobs at Fermilab with Jobsub, and you
@@ -76,7 +76,7 @@ look this up in the web dataset editor.
 You can see [How it should look](How_it_should_look.md); if your DAG
 fizzles, see [Debugging SAM job submissions](Debugging_SAM_job_submissions.md).
 
-fhcl files[¶](#fhcl-files)
+FHiCL files[](#fhcl-files)
 --------------------------
 
 If you are using these services, you need to mention them in your .fcl
@@ -141,7 +141,7 @@ service as well, so you must include IFDH if you use the others.
 You can omit the `IFDH_BASE_URI: "http:..."` part if IFDH\_BASE\_URI is
 set in the environment.
 
-Using IFDH service directly[¶](#Using-IFDH-service-directly)
+Using IFDH service directly[](#Using-IFDH-service-directly)
 ------------------------------------------------------------
 
 If you need to access multiple datasets, or look up file locations, or
@@ -171,7 +171,7 @@ transfers going simultaneously, etc. you would use this service
 directly. You might also use this service to transfer ancillary files
 that are not exactly usual input or output files.
 
-IFBeam service[¶](#IFBeam-service)
+IFBeam service[](#IFBeam-service)
 ----------------------------------
 
 The IFBeam service is the Art service for the `ifbeam.h` beams database
@@ -189,7 +189,7 @@ instead of
 but otherwise you use the the ifbeams layer as documented in it's
 [wiki](https://cdcvs.fnal.gov/redmine/projects/ifdhc/wiki/BeamFolders)
 
-NuConDB service[¶](#NuConDB-service)
+NuConDB service[](#NuConDB-service)
 ------------------------------------
 
 The NuConDB service is the Art service for the `nucondb.h` conditions
@@ -207,7 +207,7 @@ instead of
 but otherwise you use the the nucondb layer as documented in it's
 [wiki](https://cdcvs.fnal.gov/redmine/projects/ifdhc/wiki/NucondbFolders)
 
-IFCatalogInterface and IFFileTransfer[¶](#IFCatalogInterface-and-IFFileTransfer)
+IFCatalogInterface and IFFileTransfer[](#IFCatalogInterface-and-IFFileTransfer)
 --------------------------------------------------------------------------------
 
 These services are implementations of general interfaces in ART which
