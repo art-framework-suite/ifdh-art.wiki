@@ -1,59 +1,53 @@
 
-Debugging SAM job submissions[¶](#Debugging-SAM-job-submissions)
+Debugging SAM job submissions
 ================================================================
 
-So here we're going through the submission process when something is
-wrong, and\
-seeing how to debug it.
+So here we're going through the submission process when something is wrong, and seeing how to debug it.
 
-First -- get things setup:
+First, get things setup:
 
-`novagpvm03$ ` **`typeset -f setup_nova`**\
-`setup_nova () `\
-`{ `\
-`    source /grid/fermiapp/nova/novaart/novasvn/srt/srt.sh;`\
-`    export EXTERNALS=/nusoft/app/externals;`\
-`    source $SRT_DIST/setup/setup_novasoft.sh "$`@";``
-PRODUCTS=/grid/fermiapp/products/nova/db:\$PRODUCTS;`` setup ifdh\_art
-v1\_0\_rc1 -q nu:e2:debug -k;`` setup jobsub\_tools\
-`}`\
-`novagpvm03$ ` **`setup_nova`**
-
+```console
+novagpvm03$ typeset -f setup_nova
+setup_nova () \
+{ \
+    source /grid/fermiapp/nova/novaart/novasvn/srt/srt.sh; \
+    export EXTERNALS=/nusoft/app/externals; \
+    source $SRT_DIST/setup/setup_novasoft.sh "$`@"; \
+    PRODUCTS=/grid/fermiapp/products/nova/db:$PRODUCTS; \
+    setup ifdh_art v1_0_rc1 -q nu:e2:debug -k; \
+    setup jobsub_tools \
+}
+novagpvm03$ setup_nova
+```
 Then lets say we submit a job, but we misspell the dataset name we \
 defined:
 
-`novagpvm03$ ` **`cat launch_borked`**\
-`jobsub -g  \`\
-`  -r S12-12-12 \`\
-`  -N 3  \`\
-`  --dataset_definition=misspelled_dataset_name \`\
-`  $IFDH_ART_DIR/bin/art_sam_wrap.sh  \`\
-`      -X nova  \`\
-`      --dest /nova/data/users/mengel \`\
-`      --rename uniq \`\
-`      --limit 1 \`\
-`      -c /nova/app/users/anorman/NOVA-OFFLINE/cosmictrackjob.fcl`\
-`novagpvm03$ ` **`sh launch_borked`**\
-`/nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag`
-\
-`submitting....` \
-`Submitting job(s).` \
-`Logging submit event(s).` \
-`1 job(s) submitted to cluster 7363441.` \
- \
-`-----------------------------------------------------------------------`
-\
-`File for submitting this DAG to Condor           : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.condor.sub`
-\
-`Log of DAGMan debugging messages                 : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.dagman.out`
-\
-`Log of Condor library output                     : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.lib.out`
-\
-`Log of Condor library error messages             : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.lib.err`
-\
-`Log of the life of condor_dagman itself          : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.dagman.log`
-\
-`-----------------------------------------------------------------------`
+```console
+novagpvm03$ cat launch_borked \
+jobsub -g  \
+  -r S12-12-12 \
+  -N 3 \
+  --dataset_definition=misspelled_dataset_name \
+  $IFDH_ART_DIR/bin/art_sam_wrap.sh  \
+      -X nova  \
+      --dest /nova/data/users/mengel \
+      --rename uniq \
+      --limit 1 \
+      -c /nova/app/users/anorman/NOVA-OFFLINE/cosmictrackjob.fcl
+novagpvm03$ sh launch_borked \
+/nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag
+submitting....
+Submitting job(s).
+Logging submit event(s).
+1 job(s) submitted to cluster 7363441.
+-----------------------------------------------------------------------
+File for submitting this DAG to Condor           : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.condor.sub
+Log of DAGMan debugging messages                 : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.dagman.out
+Log of Condor library output                     : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.lib.out
+Log of Condor library error messages             : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.lib.err
+Log of the life of condor_dagman itself          : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.dagman.log
+-----------------------------------------------------------------------
+```
 
 Then we watch it "fizzle" with condor\_q:
 
