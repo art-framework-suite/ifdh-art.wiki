@@ -55,7 +55,7 @@ your program.
 
 An example with configuration for all of the services is:
 
-    <code class="css">
+    ```css
 
     outputs.out1.dataTier: "raw"
     process_name: "whatever"
@@ -90,7 +90,7 @@ An example with configuration for all of the services is:
 
 or as one-liners:
 
-    <code class="css">
+    ```css
     # if using ART with SAM, you need these entries, OR the --sam-* command-line options
     user.services.IFDH: {IFDH_BASE_URI: "http://samweb.fnal.gov:8480/sam/minerva/api"}
     user.services.CatalogInterface: { service_provider: "IFCatalogInterface" }
@@ -115,14 +115,14 @@ You can omit the `IFDH_BASE_URI: "http:..."` part if IFDH_BASE_URI is set in the
 
 If you need to access multiple datasets, or look up file locations, or other things than simply get and read the next file in a dataset in your art framework software, you need the IFDH service, which is the Art service for the `ifdh.h` code from ifdhc. You use:
 
-    <code class="CPP">
+    ```CPP
     #include "IFDH_service.h"
     art::ServiceHandle<IFDH> ifdhp;
     ```
 
 instead of
 
-    <code class="CPP">
+    ```CPP
     #include "ifdh"
     std::unique_ptr<ifdh> ifdhp( new ifdh());
     ```
@@ -137,7 +137,7 @@ However if you need to consume files from multiple SAM projects, start new SAM p
 
 The IFBeam service is the Art service for the `ifbeam.h` beams database access code from ifdhc. You use:
 
-    <code class="CPP">
+    ```CPP
     #include "IFBeam_service.h" 
     art::ServiceHandle<IFBeam> ifbeam_handle; 
     std::unique_ptr<BeamFolder> bfp( ifbeam_handle->getBeamFolder(bundle, url, width));
@@ -145,7 +145,7 @@ The IFBeam service is the Art service for the `ifbeam.h` beams database access c
 
 instead of
 
-    <code class="CPP">
+    ```CPP
     #include <ifbeam.h>
     unique_ptr<BeamFolder> bfp( new BeamFolder(bundle, url, width));
     ```
@@ -156,7 +156,7 @@ but otherwise you use the the ifbeams layer as documented in it's [wiki](https:/
 
 The NuConDB service is the Art service for the `nucondb.h` conditions database code from ifdhc. You use:
 
-    <code class="CPP">
+    ```CPP
     #include "nucondb_service.h" 
     art::ServiceHandle<nucondbService> nucondb_handle; 
     std::unique_ptr<Folder> pf( nucondb_handle->getFolder(name, url, tag));
@@ -164,7 +164,7 @@ The NuConDB service is the Art service for the `nucondb.h` conditions database c
 
 instead of
 
-    <code class="CPP">
+    ```CPP
     #include "nucondb.h"
     std::unique_ptr<Folder> pf(new Folder("minerva_atten_id", "http://dbweb0.fnal.gov:8088/mnvcon_int/app","old"));
     ```
