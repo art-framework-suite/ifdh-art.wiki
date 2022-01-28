@@ -1,6 +1,6 @@
 # Wiki
 
-{{\>TOC}}
+
 
 The ifdh_art package provides ART service access to the libraries from the [ifdhc](/redmine/projects/ifdhc) package.
 
