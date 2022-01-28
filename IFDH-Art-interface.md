@@ -1,5 +1,5 @@
 
-IFDH Art interface[](#Wiki)
+IFDH Art interface
 ==============
 
 -   **Table of contents**
@@ -19,7 +19,7 @@ The usage of the packages is largely the same, except that you use ART
 service handles to access the \
 various types.
 
-Easy Usage[](#Easy-Usage)
+Easy Usage
 --------------------------
 
 If you are running Art framework jobs at Fermilab with Jobsub, and you
