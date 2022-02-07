@@ -5,7 +5,7 @@ seeing how to debug it.
 
 First — get things setup:
 
-    ```sh
+```sh
      novagpvm03$  *typeset -f setup_nova*
     setup_nova () 
     { 
@@ -17,12 +17,12 @@ First — get things setup:
         setup jobsub_tools
     }
     novagpvm03$  *setup_nova*
-    ```
+```
 
 Then lets say we submit a job, but we misspell the dataset name we  
 defined:
 
-    ```sh
+```sh
      novagpvm03$  *cat launch_borked*
     jobsub -g  \
       -r S12-12-12 \
@@ -48,11 +48,11 @@ defined:
     Log of Condor library error messages             : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.lib.err 
     Log of the life of condor_dagman itself          : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.dagman.log 
     ----------------------------------------------------------------------- 
-    ```
+```
 
 Then we watch it “fizzle” with condor_q:
 
-    ```sh
+```sh
      novagpvm03$  *condor_q mengel*
     &amp;nbsp;
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
@@ -76,11 +76,11 @@ Then we watch it “fizzle” with condor_q:
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
     &amp;nbsp;
     0 jobs; 0 idle, 0 running, 0 held 
-    ```
+```
 
 So what went wrong? The secret is to look at the sambegin script output:
 
-    ```sh
+```sh
      novagpvm03$  *cd $CONDOR_TMP*
     novagpvm03$  *ls -lt | head* 
     total 2080 
@@ -101,4 +101,4 @@ So what went wrong? The secret is to look at the sambegin script output:
     Exception:http://samweb.fnal.gov:8480/sam/nova/api/startProjectStatus: 404 
     Error text is: 
     Definition &#39;misspelled_dataset_name&#39; not found 
-    ```
+```

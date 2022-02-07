@@ -2,7 +2,7 @@
 
 First — get things setup:
 
-    ```sh
+```sh
      novagpvm03$  *typeset -f setup_nova*
     setup_nova () 
     { 
@@ -14,11 +14,11 @@ First — get things setup:
         setup jobsub_tools
     }
     novagpvm03$  *setup_nova*
-    ```
+```
 
 Then submit a job…
 
-    ```sh
+```sh
      novagpvm03$  *cat launch_1*
     jobsub -g  \
       -r S12-12-12 \
@@ -44,24 +44,24 @@ Then submit a job…
     Log of Condor library error messages             : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.lib.err 
     Log of the life of condor_dagman itself          : /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag.dagman.log 
     ----------------------------------------------------------------------- 
-    ```
+```
 
 We can now watch with condor_q.
 
 First The condor_dagman job starts up…
 
-    ```sh
+```sh
      novagpvm03$  *condor_q mengel*
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
     7364645.0   mengel          1/17 11:43   0+00:00:24 R  0   7.3  condor_dagman      
     &amp;nbsp; 
     1 jobs; 0 idle, 1 running, 0 held 
-    ```
+```
 
 Then it stars the leader job
 
-    ```sh
+```sh
      novagpvm03$  *condor_q mengel*
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD               
@@ -69,22 +69,22 @@ Then it stars the leader job
     7364646.0   mengel          1/17 11:43   0+00:00:00 I  0   0.0  art_sam_wrap.sh_20
     &amp;nbsp;
     2 jobs; 1 idle, 1 running, 0 held
-    ```
+```
 
 After it finshes…
 
-    ```sh
+```sh
      novagpvm03$  *condor_q mengel*
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
     7364645.0   mengel          1/17 11:43   0+00:00:24 R  0   7.3  condor_dagman      
     &amp;nbsp; 
     1 jobs; 0 idle, 1 running, 0 held 
-    ```
+```
 
 Then your -N jobs (in our case 3) start up:
 
-    ```sh
+```sh
      novagpvm03$  *condor_q mengel*
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
@@ -94,7 +94,7 @@ Then your -N jobs (in our case 3) start up:
     7364649.0   mengel          1/17 11:43   0+00:00:00 I  0   0.0  art_sam_wrap.sh_20 
     &amp;nbsp; 
     4 jobs; 3 idle, 1 running, 0 held 
-    ```
+```
 
 Then if you go over to the [station monitor](http://samweb.fnal.gov:8480/station_monitor/)  
 and pick your experiment, then pick your station, then pick your project; you should see a display like:
