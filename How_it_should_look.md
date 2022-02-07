@@ -121,13 +121,13 @@ Generated at 2013-01-17 13:05:43
 | Mean busy time (per file) | 1min 7s                              |
 | Last activity             | process ended at 2013-01-17 11:48:02 |
 
-![](waittimes.png)
+[[assets/img/waittimes.png]]
 
-![](busytimes.png)
+[[assets/img/busytimes.png]]
 
-![](deliveries.png)
+[[assets/img/deliveries.png]]
 
-![](processes.png)
+[[assets/img/processes.png]]
 
 ### Processes
 
