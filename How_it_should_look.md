@@ -3,7 +3,7 @@
 First — get things setup:
 
 ```sh
-     novagpvm03$  *typeset -f setup_nova*
+     novagpvm03$  typeset -f setup_nova
     setup_nova () 
     { 
         source /grid/fermiapp/nova/novaart/novasvn/srt/srt.sh;
@@ -13,13 +13,13 @@ First — get things setup:
         setup ifdh_art v1_0_rc1 -q nu:e2:debug -k;
         setup jobsub_tools
     }
-    novagpvm03$  *setup_nova*
+    novagpvm03$  setup_nova
 ```
 
 Then submit a job…
 
 ```sh
-     novagpvm03$  *cat launch_1*
+     novagpvm03$  cat launch_1
     jobsub -g  \
       -r S12-12-12 \
       -N 3  \
@@ -30,7 +30,7 @@ Then submit a job…
           --rename uniq \
           --limit 1 \
           -c /nova/app/users/anorman/NOVA-OFFLINE/cosmictrackjob.fcl
-    novagpvm03$  *sh launch_borked*
+    novagpvm03$  sh launch_borked
     /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag 
     submitting.... 
     Submitting job(s). 
@@ -51,7 +51,7 @@ We can now watch with condor_q.
 First The condor_dagman job starts up…
 
 ```sh
-     novagpvm03$  *condor_q mengel*
+     novagpvm03$  condor_q mengel
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
     7364645.0   mengel          1/17 11:43   0+00:00:24 R  0   7.3  condor_dagman      
@@ -62,7 +62,7 @@ First The condor_dagman job starts up…
 Then it stars the leader job
 
 ```sh
-     novagpvm03$  *condor_q mengel*
+     novagpvm03$  condor_q mengel
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD               
     7364645.0   mengel          1/17 11:43   0+00:00:17 R  0   7.3  condor_dagman     
@@ -74,7 +74,7 @@ Then it stars the leader job
 After it finshes…
 
 ```sh
-     novagpvm03$  *condor_q mengel*
+     novagpvm03$  condor_q mengel
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
     7364645.0   mengel          1/17 11:43   0+00:00:24 R  0   7.3  condor_dagman      
@@ -85,7 +85,7 @@ After it finshes…
 Then your -N jobs (in our case 3) start up:
 
 ```sh
-     novagpvm03$  *condor_q mengel*
+     novagpvm03$  condor_q mengel
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
     7364645.0   mengel          1/17 11:43   0+00:00:32 R  0   7.3  condor_dagman      

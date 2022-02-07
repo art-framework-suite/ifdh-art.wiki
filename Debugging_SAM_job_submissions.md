@@ -6,7 +6,7 @@ seeing how to debug it.
 First — get things setup:
 
 ```sh
-     novagpvm03$  *typeset -f setup_nova*
+     novagpvm03$  typeset -f setup_nova
     setup_nova () 
     { 
         source /grid/fermiapp/nova/novaart/novasvn/srt/srt.sh;
@@ -16,14 +16,14 @@ First — get things setup:
         setup ifdh_art v1_0_rc1 -q nu:e2:debug -k;
         setup jobsub_tools
     }
-    novagpvm03$  *setup_nova*
+    novagpvm03$  setup_nova
 ```
 
 Then lets say we submit a job, but we misspell the dataset name we  
 defined:
 
 ```sh
-     novagpvm03$  *cat launch_borked*
+     novagpvm03$  cat launch_borked
     jobsub -g  \
       -r S12-12-12 \
       -N 3  \
@@ -34,7 +34,7 @@ defined:
           --rename uniq \
           --limit 1 \
           -c /nova/app/users/anorman/NOVA-OFFLINE/cosmictrackjob.fcl
-    novagpvm03$  *sh launch_borked*
+    novagpvm03$  sh launch_borked
     /nova/data/condor-tmp/mengel/art_sam_wrap.sh_20130117_112319_15623_1.dag 
     submitting.... 
     Submitting job(s). 
@@ -53,7 +53,7 @@ defined:
 Then we watch it “fizzle” with condor_q:
 
 ```sh
-     novagpvm03$  *condor_q mengel*
+     novagpvm03$  condor_q mengel
     &amp;nbsp;
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
@@ -61,7 +61,7 @@ Then we watch it “fizzle” with condor_q:
     &amp;nbsp;
     1 jobs; 0 idle, 1 running, 0 held 
     &amp;nbsp;
-    novagpvm03$  *condor_q mengel* 
+    novagpvm03$  condor_q mengel 
     &amp;nbsp;
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
@@ -70,7 +70,7 @@ Then we watch it “fizzle” with condor_q:
     &amp;nbsp;
     2 jobs; 1 idle, 1 running, 0 held 
     &amp;nbsp;
-    novagpvm03$  *condor_q mengel* 
+    novagpvm03$  condor_q mengel 
     &amp;nbsp;
     -- Submitter: gpsn01.fnal.gov : <131.225.67.70:57013> : gpsn01.fnal.gov 
      ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD                
@@ -81,8 +81,8 @@ Then we watch it “fizzle” with condor_q:
 So what went wrong? The secret is to look at the sambegin script output:
 
 ```sh
-     novagpvm03$  *cd $CONDOR_TMP*
-    novagpvm03$  *ls -lt | head* 
+     novagpvm03$  cd $CONDOR_TMP
+    novagpvm03$  ls -lt | head 
     total 2080 
     -rw-r--r-- 1 mengel nova   618 Jan 17 11:25 art_sam_wrap.sh_20130117_112319_15623_1.dag.dagman.log 
     -rw-r--r-- 1 mengel nova    29 Jan 17 11:25 art_sam_wrap.sh_20130117_112319_15623_1.dag.lib.out 
@@ -93,7 +93,7 @@ So what went wrong? The secret is to look at the sambegin script output:
     -rw-r--r-- 1 mengel gpcf 12826 Jan 17 11:25  %{background: #ffffcc;} sambegin-art_sam_wrap.sh_20130117_112319_15623.err%
     -rw-r--r-- 1 mengel gpcf     0 Jan 17 11:25 sambegin-art_sam_wrap.sh_20130117_112319_15623.out 
     -rw-r--r-- 1 mengel nova     0 Jan 17 11:23 art_sam_wrap.sh_20130117_112319_15623_1.dag.lib.err 
-    novagpvm03$  *tail sambegin-art_sam_wrap.sh_20130117_112319_15623.err* 
+    novagpvm03$  tail sambegin-art_sam_wrap.sh_20130117_112319_15623.err 
     Error text is: 
     Definition &#39;misspelled_dataset_name&#39; not found 
     &amp;nbsp;
